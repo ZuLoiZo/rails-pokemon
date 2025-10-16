@@ -1,0 +1,17 @@
+ <div class="pokedex-container">
+  <h1 class="pokedex-title">Pokédex</h1>
+  <h2><%= link_to 'Trainers', trainers_path, class: 'view-trainers-link' %></h2>
+  <div class="pokemon-grid">
+    <% @pokemons.each do |pokemon| %>
+      <div class="pokemon-card">
+        <%= link_to pokemon_path(pokemon), class: "pokemon-link" do %>
+          <div class="pokemon-image-container">
+            <%= cl_image_tag pokemon.photo.key, class: "pokemon-image", alt: pokemon.name %>
+          </div>
+          <h2 class="pokemon-name"><%= pokemon.name.capitalize %></h2>
+          <p class="pokemon-type"><%= pokemon.element_type %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
