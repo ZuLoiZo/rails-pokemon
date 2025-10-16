@@ -1,2 +1,247 @@
 // Import page-specific CSS files here.
 @import "home";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.pokedex-container {
+  background: linear-gradient(180deg, #0a1f3d 0%, #1a3a5c 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.trainers-container {
+  background: linear-gradient(180deg, #0a1f3d 0%, #1a3a5c 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.pokedex-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 48px;
+  color: white;
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.trainer-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 48px;
+  color: white;
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+  margin-bottom: 30px;
+  text-align: left;
+}
+.nav-links {
+  margin-bottom: 30px;
+
+  a {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffa500;
+    text-decoration: none;
+    margin-right: 30px;
+    font-size: 14px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid #ffa500;
+    padding-bottom: 2px;
+    display: inline-block;
+    transition: all 0.3s;
+
+    &:hover {
+      color: #ffcc00;
+      border-bottom-color: #ffcc00;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.search-container {
+  margin-bottom: 40px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  background: #1a3a5c;
+  border: 3px solid #ffa500;
+  color: white;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  padding: 20px;
+  outline: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.search-button {
+  background: #ffa500;
+  border: none;
+  color: #0a1f3d;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  padding: 20px 40px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #cc8400;
+  transition: all 0.1s;
+
+  &:hover {
+    background: #ffcc00;
+    box-shadow: 0 4px 0 #e6a800;
+  }
+
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #cc8400;
+  }
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.pokemon-card {
+  background: linear-gradient(135deg, #a8c5dd 0%, #7ba3c5 100%);
+  border: 8px solid #ffa500;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 0 rgba(0, 0, 0, 0.3);
+    border-color: #ffcc00;
+  }
+}
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.trainer-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  color: white;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  margin-top: 15px;
+}
+.trainer-card {
+  border: 8px solid #ffa500;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.view-trainers-link {
+  font-family: 'Press Start 2P', cursive;
+  color: #ffa500;
+  text-decoration: none;
+  font-size: 14px;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #ffa500;
+  padding-bottom: 2px;
+  display: inline-block;
+  transition: all 0.3s;
+
+  &:hover {
+    color: #ffcc00;
+    border-bottom-color: #ffcc00;
+    transform: translateY(-2px);
+  }
+}
+
+.view-pokedex-link {
+  font-family: 'Press Start 2P', cursive;
+  color: #ffa500;
+  text-decoration: none;
+  font-size: 14px;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #ffa500;
+  padding-bottom: 2px;
+  display: inline-block;
+  transition: all 0.3s;
+
+  &:hover {
+    color: #ffcc00;
+    border-bottom-color: #ffcc00;
+    transform: translateY(-2px);
+  }
+}
+.pokemon-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.pokemon-image-container {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-image {
+  max-width: 100%;
+  max-height: 100%;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3));
+}
+
+.pokemon-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  color: white;
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+.pokemon-type {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: #0a1f3d;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
+  text-transform: lowercase;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .pokedex-title {
+    font-size: 32px;
+  }
+
+  .nav-links {
+    a {
+      display: block;
+      margin-bottom: 15px;
+    }
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+}
