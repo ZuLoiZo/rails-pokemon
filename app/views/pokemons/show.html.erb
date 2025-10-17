@@ -1,15 +1,32 @@
-<div class="pokedex-container">
-  <h2><%= link_to 'Pokédex', pokemons_path, class: 'view-pokedex-link' %></h2>
-  <p class="wild-appears"> You hear a rustle in the tall grass...A wild <%= @pokemon.name.capitalize %> appeared!</p>
-  <div class="pokemon-grid">
-    <div class="pokemon-card">
-      <%= link_to pokemon_path(@pokemon), class: "pokemon-link" do %>
-        <div class="pokemon-image-container">
-          <%= cl_image_tag @pokemon.photo.key, class: "pokemon-image", alt: @pokemon.name %>
-        </div>
-        <h2 class="pokemon-name"><%= @pokemon.name.capitalize %></h2>
-        <p class="pokemon-type"><%= @pokemon.element_type %></p>
-      <% end %>
+<div class = "pokemon-show-container">
+  <div class="pokedex-container">
+    <h2><%= link_to 'Pokédex', pokemons_path, class: 'view-pokedex-link' %></h2>
+    <p class="wild-appears"> You hear a rustle in the tall grass...A wild <%= @pokemon.name.capitalize %> appeared!</p>
+    <div class="pokemon-grid">
+      <div class="pokemon-card">
+        <%= link_to pokemon_path(@pokemon), class: "pokemon-link" do %>
+          <div class="pokemon-image-container">
+            <%= cl_image_tag @pokemon.photo.key, class: "pokemon-image", alt: @pokemon.name %>
+          </div>
+          <h2 class="pokemon-name"><%= @pokemon.name.capitalize %></h2>
+          <p class="pokemon-type"><%= @pokemon.element_type %></p>
+        <% end %>
+      </div>
     </div>
+  </div>
+
+  <div class="catch-pokemon-container">
+    <h2>Do you dare to catch the wild <%= @pokemon.name.capitalize %>?</h2>
+    <%= simple_form_for [@pokemon, Pokeball.new] do |f| %>
+      <div class="catch-form">
+        <%= f.label :trainer_id, "Who's trying their luck ?" %>
+        <%= f.collection_select :trainer_id, Trainer.all, :id, :name, prompt: "Choose a trainer" %>
+        <%= f.label :location, "Where are you?" %>
+        <%= f.input :location %>
+        <%= f.label :caught_on, "When ?" %>
+        <%= f.input :caught_on, as: :date, html5: true %>
+        <%= f.submit "Throw Pokéball", class: "catch-button" %>
+      </div>
+    <% end %>
   </div>
 </div>
