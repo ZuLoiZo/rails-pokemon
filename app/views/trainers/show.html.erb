@@ -1,13 +1,30 @@
-<div class="trainers-container">
-  <p class="trainer-name"><%= @trainer.name.capitalize %> is going to catch 'em all!</p>
-  <h2><%= link_to 'trainers', trainers_path, class: 'view-pokedex-link' %></h2>
-  <div class="trainer-grid">
-      <div class="trainer-card">
-          <div class="trainer-image-container">
-            <%= cl_image_tag @trainer.photo.key, class: "trainer-image", alt: @trainer.name %>
-          </div>
-          <h2 class="trainer-name"><%= @trainer.name.capitalize %></h2>
-          <p class="trainer-name"><%= @trainer.age %> years old</p>
-      </div>
+<div class="trainer-show-container">
+  <div class="trainers-container">
+    <p class="trainer-name"><%= @trainer.name.capitalize %> is going to catch 'em all!</p>
+    <h2><%= link_to 'trainers', trainers_path, class: 'view-pokedex-link' %></h2>
+    <div class="trainer-grid">
+        <div class="trainer-card">
+            <div class="trainer-image-container">
+              <%= cl_image_tag @trainer.photo.key, class: "trainer-image", alt: @trainer.name %>
+            </div>
+            <h2 class="trainer-name"><%= @trainer.name.capitalize %></h2>
+            <p class="trainer-name"><%= @trainer.age %> years old</p>
+        </div>
+    </div>
+  </div>
+  <div class="caught-pokemons-container">
+    <div class="pokemon-grid">
+      <% @trainer.pokemons.each do |pokemon| %>
+        <div class="pokemon-card">
+            <div class="pokemon-image-container">
+              <%= cl_image_tag pokemon.photo.key, class: "pokemon-image", alt: pokemon.name %>
+            </div>
+            <h2 class="pokemon-name"><%= pokemon.name.capitalize %></h2>
+            <p class="pokemon-type"><%= pokemon.element_type %></p>
+            <p class="pokemon-type">Caught on: <%= pokemon.pokeballs.find_by(trainer: @trainer).caught_on.strftime("%B %d, %Y") %></p>
+            <p class="pokemon-type"> at <%= pokemon.pokeballs.find_by(trainer: @trainer).location %></p>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>
