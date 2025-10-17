@@ -1,16 +1,13 @@
-
-<p>
-<h2 class="link-to-trainers"><%= link_to 'View Trainers', trainers_path %></h2>
-  <strong>Name:</strong>
-  <%= @trainer.name %>
-</p>
-
-<p>
-  <strong>Element Type:</strong>
-  <%= @trainer.age %>
-</p>
-
-<p>
-  <strong>Photo:</strong>
-  <%= cl_image_tag @trainer.photo.key %>
-</p>
+<div class="trainers-container">
+  <p class="trainer-name"><%= @trainer.name.capitalize %> is going to catch 'em all!</p>
+  <h2><%= link_to 'trainers', trainers_path, class: 'view-pokedex-link' %></h2>
+  <div class="trainer-grid">
+      <div class="trainer-card">
+          <div class="trainer-image-container">
+            <%= cl_image_tag @trainer.photo.key, class: "trainer-image", alt: @trainer.name %>
+          </div>
+          <h2 class="trainer-name"><%= @trainer.name.capitalize %></h2>
+          <p class="trainer-name"><%= @trainer.age %> years old</p>
+      </div>
+  </div>
+</div>

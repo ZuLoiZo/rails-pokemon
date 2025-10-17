@@ -1,15 +1,15 @@
-
-<p>
-  <strong>Name:</strong>
-  <%= @pokemon.name %>
-</p>
-
-<p>
-  <strong>Element Type:</strong>
-  <%= @pokemon.element_type %>
-</p>
-
-<p>
-  <strong>Photo:</strong>
-  <%= cl_image_tag @pokemon.photo.key %>
-</p>
+<div class="pokedex-container">
+  <h2><%= link_to 'Pokédex', pokemons_path, class: 'view-pokedex-link' %></h2>
+  <p class="wild-appears"> You hear a rustle in the tall grass...A wild <%= @pokemon.name.capitalize %> appeared!</p>
+  <div class="pokemon-grid">
+    <div class="pokemon-card">
+      <%= link_to pokemon_path(@pokemon), class: "pokemon-link" do %>
+        <div class="pokemon-image-container">
+          <%= cl_image_tag @pokemon.photo.key, class: "pokemon-image", alt: @pokemon.name %>
+        </div>
+        <h2 class="pokemon-name"><%= @pokemon.name.capitalize %></h2>
+        <p class="pokemon-type"><%= @pokemon.element_type %></p>
+      <% end %>
+    </div>
+  </div>
+</div>
